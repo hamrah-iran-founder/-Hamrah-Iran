@@ -29,7 +29,8 @@ jobs:
 
       - name: Set up Android
         uses: android-actions/setup-android@v3
-
+        with:
+         cmdline-tools-version: 11076708
       - name: Create Android project
         run: |
           mkdir -p app/src/main/assets
