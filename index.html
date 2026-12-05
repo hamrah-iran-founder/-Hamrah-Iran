@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087443">
+  <meta name="description" content="همراه ایران؛ ابزارهای روزمره، بازارچه، یادداشت و برنامه‌ریزی">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>همراه ایران</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">هـ</span><div><strong>همراه ایران</strong><small>همراه هر روز زندگی</small></div></div>
+  <button class="icon-btn" id="installBtn" hidden aria-label="نصب برنامه">⬇</button>
+</header>
+<main class="wrap">
+  <section class="welcome panel">
+    <div><span class="eyebrow">خوش آمدید</span><h1>همه‌چیز، یک‌جا.</h1><p>ابزارهای کاربردی روزمره‌ات را در همراه ایران پیدا کن.</p></div>
+    <div class="welcome-art" aria-hidden="true">✦</div>
+  </section>
+  <section class="section-head"><div><span class="eyebrow">دسترسی سریع</span><h2>خدمات همراه</h2></div><span class="live-dot">نسخه آزمایشی</span></section>
+  <section class="tiles">
+    <button class="tile" data-target="market"><span>🛍️</span><b>بازارچه</b><small>آگهی‌های شخصی</small></button>
+    <button class="tile" data-target="prices"><span>💹</span><b>قیمت‌ها</b><small>نمایش نمونه</small></button>
+    <button class="tile" data-target="calendar"><span>🗓️</span><b>تقویم</b><small>تاریخ امروز</small></button>
+    <button class="tile" data-target="planner"><span>✅</span><b>برنامه‌ریز</b><small>کارهای روزانه</small></button>
+    <button class="tile" data-target="notes"><span>📝</span><b>یادداشت‌ها</b><small>ذخیره روی گوشی</small></button>
+    <button class="tile" data-target="services"><span>🧰</span><b>خدمات</b><small>بخش‌های آینده</small></button>
+  </section>
+
+  <section class="page active" id="home">
+    <div class="section-head"><div><span class="eyebrow">مرور سریع</span><h2>امروز چه خبر؟</h2></div></div>
+    <div class="two-col">
+      <article class="panel mini-card"><span class="mini-icon">📌</span><h3>کارهای من</h3><p id="taskSummary">هنوز کاری ثبت نکرده‌ای.</p><button class="text-btn" data-target="planner">رفتن به برنامه‌ریز ←</button></article>
+      <article class="panel mini-card"><span class="mini-icon">💡</span><h3>یادآوری</h3><p>اطلاعات قیمت‌ها و اخبار در این نسخه نمونه هستند و هنوز به سرویس زنده وصل نشده‌اند.</p></article>
+    </div>
+  </section>
+
+  <section class="page" id="market">
+    <div class="section-head"><div><span class="eyebrow">خرید و فروش</span><h2>بازارچه همراه</h2></div></div>
+    <form class="panel form" id="listingForm"><label>عنوان آگهی<input id="listingTitle" required maxlength="70" placeholder="مثلاً فروش دوچرخه"></label><label>توضیحات<textarea id="listingDesc" rows="3" maxlength="300" placeholder="جزئیات آگهی..."></textarea></label><button class="primary">ثبت آگهی روی همین گوشی</button></form>
+    <div id="listingList" class="stack"></div>
+  </section>
+
+  <section class="page" id="prices">
+    <div class="section-head"><div><span class="eyebrow">اطلاع‌رسانی</span><h2>تابلوی قیمت‌ها</h2></div></div>
+    <div class="notice">این اعداد صرفاً نمونه نمایشی‌اند؛ برای تصمیم مالی از آن‌ها استفاده نکنید. اتصال به منابع معتبر قیمت هنوز انجام نشده است.</div>
+    <div class="price-grid"><article class="panel price"><small>دلار آزاد</small><strong>—</strong><em>نیازمند اتصال به API</em></article><article class="panel price"><small>یورو</small><strong>—</strong><em>نیازمند اتصال به API</em></article><article class="panel price"><small>طلای ۱۸ عیار</small><strong>—</strong><em>نیازمند اتصال به API</em></article><article class="panel price"><small>سکه</small><strong>—</strong><em>نیازمند اتصال به API</em></article></div>
+  </section>
+
+  <section class="page" id="calendar">
+    <div class="section-head"><div><span class="eyebrow">تقویم</span><h2>تاریخ امروز</h2></div></div>
+    <article class="panel date-card"><span>امروز به تاریخ شمسی</span><strong id="jalaliDate">در حال بارگذاری…</strong><small>تاریخ بر اساس تنظیمات دستگاه شما</small></article>
+  </section>
+
+  <section class="page" id="planner">
+    <div class="section-head"><div><span class="eyebrow">مدیریت زمان</span><h2>برنامه‌ریز من</h2></div></div>
+    <form class="panel form inline-form" id="taskForm"><label>کار جدید<input id="taskInput" required maxlength="100" placeholder="مثلاً تماس با خانواده"></label><button class="primary">افزودن</button></form>
+    <div id="taskList" class="stack"></div>
+  </section>
+
+  <section class="page" id="notes">
+    <div class="section-head"><div><span class="eyebrow">دفترچه شخصی</span><h2>یادداشت‌ها</h2></div></div>
+    <form class="panel form" id="noteForm"><label>یادداشت جدید<textarea id="noteInput" required rows="4" maxlength="2000" placeholder="یادداشتت را بنویس…"></textarea></label><button class="primary">ذخیره یادداشت</button></form>
+    <div id="noteList" class="stack"></div>
+  </section>
+
+  <section class="page" id="services">
+    <div class="section-head"><div><span class="eyebrow">به‌زودی</span><h2>خدمات بیشتر</h2></div></div>
+    <div class="stack">
+      <article class="panel service-row">📰 <div><b>اخبار و آب‌وهوا</b><small>در انتظار اتصال به منابع معتبر</small></div></article>
+      <article class="panel service-row">🎬 <div><b>فیلم و سرگرمی</b><small>در حال برنامه‌ریزی</small></div></article>
+      <article class="panel service-row">📚 <div><b>آموزش و مهارت</b><small>در حال برنامه‌ریزی</small></div></article>
+      <article class="panel service-row">📱 <div><b>شارژ و بسته اینترنت</b><small>نیازمند اتصال امن به ارائه‌دهنده پرداخت</small></div></article>
+    </div>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="ناوبری اصلی">
+  <button class="nav-item selected" data-target="home"><span>⌂</span>خانه</button>
+  <button class="nav-item" data-target="market"><span>▣</span>بازارچه</button>
+  <button class="nav-item" data-target="planner"><span>✓</span>کارها</button>
+  <button class="nav-item" data-target="notes"><span>✎</span>یادداشت</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js"></script>
+</body></html>
